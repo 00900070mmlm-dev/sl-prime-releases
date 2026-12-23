@@ -1,0 +1,93 @@
+<!doctype html><html lang="ko"><head><!-- 레포트 시안 — 중등 강사 발표(design/pt-mid)의 카톡 버튼이 여는 주소. 원당중2 기말 때 학부모에게 나간 화면(web/parents + web/sx-report.js)을 그대로 굳힌 것. 학생·점수는 지어낸 것이다. --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><link rel="icon" type="image/png" href="/favicon.png"><title>김서윤 · 2학기 기말고사 분석</title><style>
+@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url("/prime/vendor/fonts/Inter-Regular.ttf") format("truetype"); }
+@font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url("/prime/vendor/fonts/Inter-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: Inter; font-weight: 700; font-display: swap; src: url("/prime/vendor/fonts/Inter-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Spoqa Han Sans Neo"; font-weight: 400; font-display: swap; src: url("/prime/vendor/fonts/SpoqaHanSansNeo-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Spoqa Han Sans Neo"; font-weight: 600 700; font-display: swap; src: url("/prime/vendor/fonts/SpoqaHanSansNeo-Bold.ttf") format("truetype"); }
+:root { --ground: #f4f4f2; --surface: #ffffff; --raised: #eeeeee; --active: #e9e9e7; --border: #e6e6e6; --rule: #f0f0f0; --control: #d4d4d4; --text: #0a0a0a; --muted: #6b6b6b; --grey: #8a8a8a; --ink: #141414; --ink-text: #ffffff; --ink-hover: #2e2e2e; --hue: #1d5fbf; --neg: #c4242a; --pos: #2e7d32; --rp-hue: #5b40d6; }
+@media (prefers-color-scheme: dark){:root { --ground: #121212; --surface: #1b1b1b; --raised: #262626; --active: #2a2a2a; --border: #2c2c2c; --rule: #242424; --control: #3a3a3a; --text: #f2f2f2; --muted: #9a9a9a; --grey: #777777; --ink: #e9e9e7; --ink-text: #111111; --ink-hover: #ffffff; --hue: #5b93e6; --neg: #ef6b6b; --pos: #5fbf6a; --rp-hue: #9b86ff; }}
+* { box-sizing: border-box; }
+html { text-size-adjust: 100%; }
+body { margin: 0px; word-break: keep-all; overflow-wrap: anywhere; background: var(--ground); color: var(--text); font-family: Inter, "Spoqa Han Sans Neo", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+main { max-width: 520px; margin: 0px auto; padding: 20px 16px calc(40px + env(safe-area-inset-bottom)); }
+h1 { font-size: 20px; font-weight: 600; line-height: 1.35; margin: 0px 0px 4px; letter-spacing: -0.3px; }
+h2 { font-size: 12px; font-weight: 600; color: var(--muted); margin: 0px 0px 12px; letter-spacing: 0px; }
+.mbar { position: sticky; top: 0px; z-index: 80; height: 48px; display: flex; align-items: center; gap: 4px; padding: 0px 16px 0px 4px; background: var(--ground); border-bottom: 1px solid var(--border); }
+.mbar .mark { font-weight: 700; font-size: 14px; color: var(--text); white-space: nowrap; }
+@media (min-width: 761px){.mbar { display: none; }
+body:not(.in) main { padding-top: 48px; }}
+.foot { color: var(--grey); font-size: 12px; margin-top: 24px; }
+@media print{body { background: rgb(255, 255, 255); color: rgb(0, 0, 0); }
+main { max-width: none; padding: 0px; }
+.noprint,.mbar { display: none !important; }}
+.sx { --sx-surface: var(--surface,#fff); --sx-border: var(--border,#e6e6e6); --sx-rule: var(--rule,#f0f0f0); --sx-text: var(--text,#0a0a0a); --sx-muted: var(--muted,#6b6b6b); --sx-grey: var(--grey,#8a8a8a); --sx-ground: var(--ground,#f4f4f2); --sx-neg: var(--neg,#c4242a); --sx-pos: var(--pos,#2e7d32); --sx-hue: var(--rp-hue,#5b40d6); --sx-chart: #c9c9cf; color: var(--sx-text); word-break: keep-all; }
+.sx h1 { font-size: 22px; line-height: 28px; margin: 0px; font-weight: 700; letter-spacing: -0.01em; }
+.sx .sx-scope { font-size: 12px; color: var(--sx-muted); margin-top: 4px; }
+.sx .sx-card { background: var(--sx-surface); border: 1px solid var(--sx-border); border-radius: 8px; padding: 18px; margin-top: 12px; }
+.sx .sx-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+.sx .sx-head h2 { font-size: 16px; margin: 0px; font-weight: 700; color: var(--sx-text); }
+.sx .sx-head span { font-size: 12px; color: var(--sx-muted); }
+.sx .sx-score { display: grid; grid-template-columns: minmax(116px, auto) 1fr; gap: 16px; align-items: center; }
+.sx .sx-big { border-right: 1px solid var(--sx-rule); padding-right: 12px; font-size: 52px; line-height: 52px; font-weight: 700; color: var(--sx-hue); letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+.sx .sx-big i { font-style: normal; font-size: 16px; color: var(--sx-muted); font-weight: 400; margin-left: 2px; letter-spacing: 0px; }
+.sx .sx-info { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--sx-muted); }
+.sx .sx-info b { color: var(--sx-text); font-weight: 600; }
+.sx .sx-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.sx .sx-grid span { height: 42px; border: 1px solid var(--sx-border); border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sx .sx-grid span small { font-size: 10px; color: var(--sx-muted); font-weight: 400; }
+.sx .sx-grid span.x { border-color: var(--sx-neg); color: var(--sx-neg); }
+.sx .sx-grid span.x small { color: var(--sx-neg); }
+.sx .sx-lg { display: flex; gap: 12px; font-size: 12px; color: var(--sx-muted); margin-top: 10px; }
+.sx .sx-lg .x { color: var(--sx-neg); }
+.sx .sx-ub { display: grid; grid-template-columns: 92px 1fr auto; gap: 10px; align-items: center; font-size: 13px; margin: 10px 0px; }
+.sx .sx-ub b { font-weight: 600; }
+.sx .sx-ub .t { height: 6px; background: var(--sx-rule); border-radius: 3px; overflow: hidden; }
+.sx .sx-ub .t i { display: block; height: 100%; background: var(--sx-hue); }
+.sx .sx-ub .v { min-width: 64px; white-space: nowrap; text-align: right; color: var(--sx-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.sx .sx-ub .v b { color: var(--sx-text); font-size: 13px; }
+.sx .sx-it { display: grid; grid-template-columns: 44px 1fr; gap: 10px; padding: 12px 0px; border-top: 1px solid var(--sx-rule); }
+.sx .sx-it .no { font-size: 13px; font-weight: 700; color: var(--sx-neg); }
+.sx .sx-it .tx { font-size: 13.5px; line-height: 20px; }
+.sx .sx-it .u { font-size: 12px; color: var(--sx-muted); display: block; }
+.sx .sx-it .src { font-size: 12px; color: var(--sx-muted); display: block; margin-top: 2px; }
+.sx .sx-top { display: flex; gap: 12px; padding: 14px 0px; border-top: 1px solid var(--sx-rule); }
+.sx .sx-top .rk { flex: 0 0 auto; width: 22px; font-size: 15px; font-weight: 700; color: var(--sx-text); }
+.sx .sx-top .bd { flex: 1 1 0%; min-width: 0px; }
+.sx .sx-top .t1 { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.sx .sx-top .t1 b { font-size: 15px; }
+.sx .sx-top .t1 .rt { font-size: 13px; color: var(--sx-muted); }
+.sx .sx-top .t1 .me { margin-left: auto; font-size: 13px; font-weight: 600; }
+.sx .sx-top .t1 .me.x { color: var(--sx-neg); }
+.sx .sx-top .t1 .me.o { color: var(--sx-pos); }
+.sx .sx-top .t2 { font-size: 13px; color: var(--sx-muted); margin-top: 3px; }
+.sx .sx-top .t3 { font-size: 13.5px; line-height: 21px; margin-top: 4px; color: var(--sx-text); }
+.sx ul.sx-dots { list-style: none; margin: 0px; padding: 0px; }
+.sx ul.sx-dots li { position: relative; padding-left: 14px; font-size: 13.5px; line-height: 21px; margin: 6px 0px; }
+.sx ul.sx-dots li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 4px; height: 4px; border-radius: 2px; background: var(--sx-muted); }
+.sx .sx-say p { margin: 0px; font-size: 14px; line-height: 23px; white-space: pre-wrap; }
+.sx .sx-say .sign { text-align: right; font-size: 12px; color: var(--sx-muted); margin-top: 10px; }
+@media print{.sx .sx-card { break-inside: avoid; }}
+.mbar .mark{padding-left:12px}
+</style></head><body>
+<header class="mbar">
+  
+  <div class="mark">SL PRIME</div>
+</header>
+
+<main>
+  <div id="app"><div class="sx-wrap"><div class="sx"><h1>김서윤 · 2학기 기말고사 분석</h1><div class="sx-scope">원당중학교 2학년 영어 · 중2-T1</div><div class="sx-card"><div class="sx-head"><h2>점수</h2></div><div class="sx-score"><div class="sx-big">91<i>점</i></div><div class="sx-info"><span><b>선택형 25문항</b></span><span>2026. 12. 10 시행</span></div></div></div><div class="sx-card"><div class="sx-head"><h2>이번 시험 오답률 TOP 3</h2><span>SL PRIME 분석</span></div><div class="sx-top"><span class="rk">1</span><div class="bd"><div class="t1"><b>7번</b><span class="rt">오답률 71%</span><span class="me x">✕ 틀렸어요</span></div><div class="t2">어법 · 어법 정오 복수 판별(개수·조합형) · 4점</div><div class="t3">다섯 문장에 능동·수동, hard/hardly, 5형식 어순, 시제, 가주어 구문 보어 등 서로 다른 문법 함정을 하나씩 심어 둔 최고난도 문항입니다. 정답이 '0개'여서 하나라도 놓치거나 '설마 0개겠어' 하고 망설이면 틀리기 쉬운 구조였습니다.</div></div></div><div class="sx-top"><span class="rk">2</span><div class="bd"><div class="t1"><b>13번</b><span class="rt">오답률 46%</span><span class="me o">○ 맞혔어요</span></div><div class="t2">내용 일치 · 세부 내용 일치 복수 조합형 · 4점</div><div class="t3">세부 내용 여러 개를 함께 판단하는 조합형으로, 말한 사람을 바꿔 놓거나 'take you back to'의 뜻을 헷갈리게 만든 함정이 있어 본문을 정확히 읽어야 했습니다.</div></div></div><div class="sx-top"><span class="rk">3</span><div class="bd"><div class="t1"><b>24번</b><span class="rt">오답률 39%</span><span class="me o">○ 맞혔어요</span></div><div class="t2">어법 · 우리말 의미 일치 영문 빈칸 완성(객관식 영작) · 4점</div><div class="t3">외부 지문에서 우리말 뜻에 맞는 영어 표현을 고르는 문항으로, 3인칭 단수 동사와 현재완료·진행형의 의미 차이를 정확히 알아야 했습니다.</div></div></div></div><div class="sx-card"><div class="sx-head"><h2>문항별 결과</h2><span></span></div><div class="sx-grid"><span class="">1<small>3점</small></span><span class="">2<small>3점</small></span><span class="">3<small>4점</small></span><span class="">4<small>4점</small></span><span class="">5<small>5점</small></span><span class="">6<small>4점</small></span><span class="x">✕7<small>4점</small></span><span class="">8<small>5점</small></span><span class="">9<small>5점</small></span><span class="">10<small>4점</small></span><span class="">11<small>4점</small></span><span class="">12<small>3점</small></span><span class="">13<small>4점</small></span><span class="">14<small>4점</small></span><span class="">15<small>3점</small></span><span class="">16<small>4점</small></span><span class="">17<small>4점</small></span><span class="">18<small>3점</small></span><span class="">19<small>4점</small></span><span class="">20<small>5점</small></span><span class="x">✕21<small>5점</small></span><span class="">22<small>4점</small></span><span class="">23<small>4점</small></span><span class="">24<small>4점</small></span><span class="">25<small>4점</small></span></div><div class="sx-lg"><span>맞음</span><span class="x">✕ 틀림</span></div></div><div class="sx-card"><div class="sx-head"><h2>유형별 점수</h2><span>맞힌 배점 / 유형 배점</span></div><div class="sx-ub"><b>빈칸</b><span class="t"><i class="" style="width:100%"></i></span><span class="v"><b>7</b> / 7</span></div><div class="sx-ub"><b>어법</b><span class="t"><i class="" style="width:80.43478260869566%"></i></span><span class="v"><b>37</b> / 46</span></div><div class="sx-ub"><b>내용 일치</b><span class="t"><i class="" style="width:100%"></i></span><span class="v"><b>32</b> / 32</span></div><div class="sx-ub"><b>대의</b><span class="t"><i class="" style="width:100%"></i></span><span class="v"><b>4</b> / 4</span></div><div class="sx-ub"><b>추론</b><span class="t"><i class="" style="width:100%"></i></span><span class="v"><b>3</b> / 3</span></div><div class="sx-ub"><b>어휘</b><span class="t"><i class="" style="width:100%"></i></span><span class="v"><b>3</b> / 3</span></div><div class="sx-ub"><b>요약</b><span class="t"><i class="" style="width:100%"></i></span><span class="v"><b>5</b> / 5</span></div></div><div class="sx-card"><div class="sx-head"><h2>틀린 문제 짚어 보기</h2><span>2문항</span></div><div class="sx-it"><div class="no">7번</div><div class="tx"><span class="u">어법 · 4점</span>어법 정오 복수 판별(개수·조합형)<span class="src">시험범위 외 학교 자체 출제 문제</span></div></div><div class="sx-it"><div class="no">21번</div><div class="tx"><span class="u">어법 · 5점</span>어법 정오 복수 판별(개수·조합형)<span class="src">교과서 어법 문제</span></div></div></div><div class="sx-card"><div class="sx-head"><h2>이번 시험은 이랬습니다</h2></div><ul class="sx-dots"><li>이번 영어 시험은 외부지문 출제와 본문의 어휘 및 어법에서의 변형으로 많이 까다로운 시험이었습니다.</li><li>특히 겉보기에는 쉬워 보이는 문제라도 지문과 선지를 꼼꼼하게 확인하지 않으면 오답을 고르기 쉽도록 출제되어, 학생들의 정확한 독해력과 세밀한 문제 분석 능력을 요구한 시험이었습니다.</li><li>시험이 까다로웠던 만큼, 학교 전체 평균 점수가 크게 하락할 것으로 예상됩니다.</li></ul></div><div class="sx-card sx-say"><div class="sx-head"><h2>성민쌤의 한마디</h2></div><p>서윤이는 이번 기말고사를 꾸준히 준비해 주었고, 전반적으로 본문 이해가 탄탄하게 자리 잡은 모습이 보였습니다. 몇 문항에서 아쉬움이 있었지만 충분히 의미 있는 결과였다고 생각합니다.
+
+어법 쪽에서는 7번·21번을 놓쳤는데, 시험지 분석 결과를 보면 수동태, 어순, hard/hardly 구별, 감정 분사(-ing/-ed), 5형식 어순, 형용사 위치 등을 묻는 문항들이었습니다. 특히 여러 문장의 어법을 한꺼번에 판단하는 조합형(7번·21번)에서 연달아 아쉬움이 있어, 개념은 알고 있어도 문장마다 끝까지 확인하는 과정에서 놓친 부분이 있었던 것 같습니다.
+
+[겨울방학 계획]
+겨울방학 동안에는 특히 이번에 놓쳤던 어법 개념을 중심으로 중등 핵심 문법 다지기에 집중하려고 합니다. 3학년 내용으로 넘어가기 전에 2학년까지의 문법을 한 번 정리해 두면 새 학기 공부가 훨씬 수월해질 것 같습니다. 이와 함께 꾸준한 어휘력 확장을 통해 낯선 지문을 만나도 당황하지 않도록 기초를 넓혀 가려고 합니다.
+
+[다음 시험대비 보완할 점]
+앞으로의 시험 준비에서는 어휘 확장 학습을 꾸준히 이어 가면서, 어법형·독해형 문제의 출제 의도 파악 능력 향상에 조금 더 힘을 실어 보려고 합니다. 학교 시험은 범위 밖 문장이나 외부 지문에서도 같은 개념을 묻는 경우가 있어서, 출제 의도를 읽어 내는 연습이 특히 중요합니다. 어법형 문항에서는 "무엇을 묻는 문제인지"를 먼저 확인하는 습관이 큰 도움이 될 것 같습니다.
+
+서윤이가 지금처럼 성실하게 한 걸음씩 나아가기를 응원합니다. 가정에서도 따뜻하게 응원해 주시면 감사하겠습니다.</p><div class="sign">담당 박성민T</div></div></div></div></div>
+  <div class="foot noprint">문의는 학원으로 연락해 주세요.</div>
+</main>
+
+<!-- 학교시험 레포트 한 장 그리기 — 사내 앱 미리보기와 같은 파일(app/sx-report.js 가 사본) -->
+</body></html>
